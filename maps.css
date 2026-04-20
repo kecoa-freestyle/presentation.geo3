@@ -1,0 +1,210 @@
+/* Kartu Peta - Tanpa Bingkai */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body {
+    font-family: 'Poppins';
+    background-image: url('img12.jpeg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+
+}
+a {
+    color: #eee;
+    text-decoration: none;
+}
+header{
+    width: 1140px;
+    max-width: 80%;
+    margin: auto;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+}
+header a{
+    margin-right: 40px;
+}
+header a:hover{
+    color: #f15810;
+}
+
+.map-card {
+    background: transparent; /* Hilangkan background putih transparan */
+    backdrop-filter: none;    /* Hilangkan efek blur */
+    border: none;             /* Hapus border luar */
+    padding: 0;               /* Hapus padding agar peta mepet ke tepi */
+    transition: transform 0.4s ease;
+}
+
+.map-card:hover {
+    transform: scale(1.02);   /* Efek zoom halus saja saat hover */
+}
+
+/* Judul Negara */
+.map-card h3 {
+    color: #f8f7f7;
+    font-size: 1.5rem;
+    margin: 20px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8); /* Agar teks terbaca di atas background */
+}
+
+/* Wadah Peta - Tanpa Border */
+.map-wrapper {
+    border-radius: 20px;      /* Tetap pakai radius agar sudutnya tumpul (elegan) */
+    overflow: hidden; 
+    border: none;             /* Pastikan tidak ada border */
+    height: 400px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5); /* Shadow halus agar ada dimensi */
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none !important;
+    filter: grayscale(10%) contrast(110%); /* Sedikit penyesuaian warna */
+}
+
+/* Tombol tetap ada untuk navigasi */
+.map-btn {
+    margin-top: 15px;
+    border-color: rgba(241, 88, 16, 0.5);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    width: 1140px;
+    max-width: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between; /* Mendorong nav-left ke kiri, menu-toggle ke kanan */
+    align-items: center;
+}
+
+.nav-left {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-left a {
+    color: #eee;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Tombol Hamburger di Kanan */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    cursor: pointer;
+    z-index: 100;
+}
+
+.menu-toggle span {
+    width: 20px;
+    height: 3px;
+    background-color: #fafafa; /* Warna oranye sesuai tema */
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+/* Sidebar Menu */
+/* Sidebar diubah menjadi Dropdown tepat di bawah hamburger */
+.sidebar {
+    position: absolute;
+    top: 25px; /* Jarak dari atas (sesuaikan dengan tinggi header) */
+    right: 0;   /* Menempel di sisi kanan */
+    width: 46px;
+    background-color: #1e1d1d;
+    padding: 20px;
+    border-radius: 20px; /* Opsional: agar sudutnya membulat */
+    
+    /* Efek Muncul: Kita gunakan opacity dan transform agar halus */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+/* Saat Hamburger diklik, menu muncul tepat di bawahnya */
+.sidebar.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Pastikan nav memiliki position relative agar sidebar menempel padanya */
+nav {
+    position: relative; 
+    width: 1140px;
+    max-width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Rapikan tampilan list di dalam dropdown */
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar ul li a {
+    font-size: 0.8rem !important;
+    color: #f6f6f6 !important;
+    font-weight: 500;
+    /* Ukuran teks lebih kecil agar pas di kotak */
+}
+
+.sidebar ul li a:hover {
+    color: #ff5100 !important;
+}
+/* Submenu Dropdown */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding-left: 15px;
+}
+
+.submenu.open {
+    max-height: 200px;
+    margin-top: 15px;
+}
+
+.submenu li {
+    margin-bottom: 10px !important;
+}
+
+.submenu li a {
+    font-size: 1rem !important;
+    color: #ff5100 !important;
+}
+
+.arrow-icon {
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+/* Animasi Hamburger jadi X */
+.menu-toggle.is-active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.menu-toggle.is-active span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+@media screen and (max-width: 678px) {
+    .container-materi { padding: 25px; margin-top: 70px; }
+    .materi-header-text h1 { font-size: 1.8rem; }
+}
